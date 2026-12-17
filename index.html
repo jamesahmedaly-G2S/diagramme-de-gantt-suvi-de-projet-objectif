@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Suvi de projet objectif</title>
+<title>Suvi de projet objectif.</title>
 <style>
   :root{
     color-scheme: light dark;
@@ -117,7 +117,6 @@
   .macro-lbl{ font-weight:600; }
   .macro-swatch{ width:11px; height:11px; border-radius:3px; flex:none; }
 
-  .macro-out{ position:absolute; top:0; bottom:0; display:flex; align-items:center; font-size:11.5px; font-weight:600; color:var(--text); white-space:nowrap; pointer-events:none; }
   .group .lbl-text{ font-weight:600; }
   .group.lvl-top .lbl-text{ font-size:12.5px; font-weight:700; }
   .group.lvl-top .lbl, .group.lvl-top .numcol{ background: var(--row-hover); }
@@ -490,7 +489,8 @@ function taskMatches(t){
   if (selectedPeople.size && !t.assignees.some(p => selectedPeople.has(p))) return false;
   const q = document.getElementById('search').value.trim().toLowerCase();
   if (!q) return true;
-  // Nom exact d'une grande étape (clic depuis la vue Macro) : uniquement ses tâches
+  // Nom exact d'un thème (clic depuis la vue Macro) ou d'une étape : uniquement ses tâches
+  if (tasks.some(x => themeOf(x).toLowerCase() === q)) return themeOf(t).toLowerCase() === q;
   if (macroStages.some(s => s.epic.toLowerCase() === q)) return t.epic.toLowerCase() === q;
   const hay = `${t.id} ${t.title} ${t.issueNum||''} ${t.epic||''} ${t.theme||''} ${t.subtheme||''} ${t.assignees.join(' ')}`.toLowerCase();
   return hay.includes(q);
@@ -612,27 +612,24 @@ function renderMacro(){
   const totalWidth = totalDays * colWidth;
   const ti = dayIndex(todayD(), globalStart);
   const { dayCells, bgCells } = buildHeader(ti);
-  let rowsHtml = headRow('Grande étape', dayCells, totalWidth);
-  // Filtre participants + recherche : chaque étape est recalculée sur les seules tâches affichées
-  const shown = macroStages.map((s, i) => ({ ...s, i, ...stats(tasks.filter(t => t.epic === s.epic && taskMatches(t))) })).filter(s => s.count);
+  let rowsHtml = headRow('Thème', dayCells, totalWidth);
+  // Une ligne par thème ; filtre participants + recherche : recalculé sur les seules tâches affichées
+  const themes = themeList();
+  const shown = themes.map((name, i) => ({ name, i, color: themeColor(name), ...stats(tasks.filter(t => themeOf(t) === name && taskMatches(t))) })).filter(s => s.count);
 
   shown.forEach((s, n) => {
     let barHtml = '';
     if (s.startD){
       const sIdx = dayIndex(s.startD, globalStart), eIdx = dayIndex(s.endD, globalStart);
       const left = sIdx * colWidth, width = Math.max((eIdx - sIdx + 1) * colWidth - 4, 18);
-      const label = `${escapeHtml(s.epic)} · ${fmtShort(s.startD)}–${fmtShort(s.endD)}`;
-      const fits = width > (s.epic.length + 24) * 7 + 50;
-      barHtml = `<div class="macro-pill" data-stage="${s.i}" style="left:${left+2}px; width:${width}px; background:${s.color};">${fits ? `<span class="macro-lbl">${label}</span><span class="mcount">${s.count}</span>` : ''}</div>`
-        + (fits ? '' : `<span class="macro-out" style="left:${left + width + 8}px">${fmtShort(s.startD)}–${fmtShort(s.endD)}</span>`);
+      const fits = width > s.name.length * 7.5 + 22;
+      barHtml = `<div class="macro-pill" data-stage="${s.i}" style="left:${left+2}px; width:${width}px; background:${s.color};">${fits ? `<span class="macro-lbl">${escapeHtml(s.name)}</span>` : ''}</div>`;
     }
     rowsHtml += `<div class="grow" data-stage="${s.i}">
       <div class="numcol">${n + 1}</div>
       <div class="lbl-col lbl" data-stage="${s.i}">
         <span class="macro-swatch" style="background:${s.color}"></span>
-        <span class="lbl-text" style="font-weight:600;" title="${escapeHtml(s.epic)}">${escapeHtml(s.epic)}</span>
-        <span class="avatars">${s.who.map(avatarHtml).join('')}</span>
-        <span class="issuenum">${plural(s.count, 'ticket')}</span>
+        <span class="lbl-text" style="font-weight:600;" title="${escapeHtml(s.name)}">${escapeHtml(s.name)}</span>
       </div>
       <div class="tl-col barrow" style="width:${totalWidth}px; display:flex;">
         ${bgCells}
@@ -643,20 +640,20 @@ function renderMacro(){
 
   table.innerHTML = rowsHtml + (shown.length ? '' : EMPTY);
   addTodayLine(ti);
-  document.getElementById('footer').textContent = `${shown.length} / ${macroStages.length} grandes étapes · ${plural(shown.reduce((a, s) => a + s.count, 0), 'ticket')}${selectedPeople.size ? ' · filtre : ' + [...selectedPeople].join(', ') : ''}`;
+  document.getElementById('footer').textContent = `${shown.length} / ${themes.length} thèmes · ${plural(shown.reduce((a, s) => a + s.count, 0), 'action')}${selectedPeople.size ? ' · filtre : ' + [...selectedPeople].join(', ') : ''}`;
 
   table.querySelectorAll('.lbl[data-stage], .macro-pill[data-stage]').forEach(el => {
     const s = shown.find(x => x.i === +el.getAttribute('data-stage'));
     el.addEventListener('click', () => {
       hideTooltip();
-      setView('detail');
-      document.getElementById('search').value = macroSearch = s.epic;
+      setView('theme');
+      document.getElementById('search').value = macroSearch = s.name;
       render();
     });
     el.addEventListener('mousemove', (e) => {
-      tooltip.innerHTML = `<div class="t-title">${escapeHtml(s.epic)}</div><div class="t-row">${periodHtml(s)}</div>
-        <div class="t-row"><b>${s.count}</b> ticket(s)${s.who.length ? ' · ' + s.who.map(escapeHtml).join(', ') : ''}</div>
-        <div class="t-row" style="color:var(--text-faint); margin-top:2px;">Clique pour voir le détail</div>`;
+      tooltip.innerHTML = `<div class="t-title">${escapeHtml(s.name)}</div><div class="t-row">${periodHtml(s)}</div>
+        <div class="t-row"><b>${s.count}</b> action(s)${s.who.length ? ' · ' + s.who.map(escapeHtml).join(', ') : ''}</div>
+        <div class="t-row" style="color:var(--text-faint); margin-top:2px;">Cliquer pour voir les sous-thèmes et les actions</div>`;
       positionTooltip(e);
     });
     el.addEventListener('mouseleave', hideTooltip);
@@ -669,15 +666,16 @@ let macroSearch = '';
 const collapsed = new Set();
 const themeOf = t => t.theme || t.epic, subOf = t => t.subtheme || t.epic;
 let groupKeys = [];
+const themeList = () => [...new Set(tasks.map(themeOf))];
+const themeColor = th => PALETTE[(themeList().indexOf(th) + 1) % PALETTE.length];
 
 function renderThemes(){
   const totalWidth = totalDays * colWidth;
   const ti = dayIndex(todayD(), globalStart);
   const { dayCells, bgCells } = buildHeader(ti);
   const list = tasks.filter(taskMatches);
-  const searching = !!document.getElementById('search').value.trim();
-  const themes = [...new Set(tasks.map(themeOf))];
-  const themeColor = th => PALETTE[(themes.indexOf(th) + 1) % PALETTE.length];
+  const q = document.getElementById('search').value.trim();
+  const searching = !!q && q !== macroSearch;   // thème ouvert depuis la Macro : repli possible
   const NOBODY = 'Sans responsable';
   const personOf = t => t.assignees.length ? t.assignees.filter(p => !selectedPeople.size || selectedPeople.has(p)) : [NOBODY];
   const levels = [...(byPerson ? ['person'] : []), 'theme', 'sub'];
@@ -1211,10 +1209,12 @@ function setView(mode){
   document.getElementById('btn-view-detail').classList.toggle('active', mode === 'detail');
   document.getElementById('btn-view-macro').classList.toggle('active', mode === 'macro');
   document.getElementById('btn-view-theme').classList.toggle('active', mode === 'theme');
-  // Recherche posée par un clic en vue Macro : l'effacer en changeant de vue
+  // Recherche posée par un clic en vue Macro : l'effacer en y revenant
   const q = document.getElementById('search');
-  if (mode !== 'detail' && macroSearch && q.value === macroSearch) q.value = '';
-  if (mode !== 'detail') macroSearch = '';
+  if (mode === 'macro'){
+    if (macroSearch && q.value === macroSearch) q.value = '';
+    macroSearch = '';
+  }
 }
 function scrollToToday(offset){
   const ti = dayIndex(todayD(), globalStart);
