@@ -228,6 +228,88 @@
 
   .footer{ padding: 8px 14px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); }
 
+  /* ───── Onglets et panneaux : tableau de bord, semaine, comptes rendus & livrables ───── */
+  :root{ --st-done:#8250df; --st-prog:#bf8700; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --st-done:#a371f7; --st-prog:#bb8009; } }
+  :root[data-theme="dark"]{ --st-done:#a371f7; --st-prog:#bb8009; }
+  body:not([data-tab="gantt"]) .gantt-only{ display:none !important; }
+  .tabs{ display:flex; gap:4px; padding:0 14px; border-bottom:1px solid var(--border); overflow-x:auto; }
+  .tab{ background:none; border:none; border-bottom:2px solid transparent; margin-bottom:-1px; padding:9px 10px 8px; font-size:12.5px; color:var(--text-muted); cursor:pointer; white-space:nowrap; font-family:inherit; }
+  .tab:hover{ color:var(--text); }
+  .tab.active{ color:var(--text); font-weight:600; border-bottom-color:var(--accent); }
+  .tcnt{ display:inline-block; min-width:18px; padding:0 6px; border-radius:999px; background:var(--border-soft); color:var(--text-muted); font-size:10.5px; font-weight:500; margin-left:4px; text-align:center; }
+  .tcnt:empty{ display:none; }
+  .panel{ padding:14px; display:flex; flex-direction:column; gap:20px; }
+  .panel h2{ font-size:13px; margin:0 0 8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .panel h2 .hint{ font-weight:400; }
+  .kpis{ display:grid; grid-template-columns:repeat(auto-fill, minmax(165px, 1fr)); gap:10px; }
+  .kpi{ border:1px solid var(--border); border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; gap:4px; }
+  .kpi .kl{ font-size:11px; color:var(--text-muted); }
+  .kpi .kv{ font-size:22px; font-weight:600; line-height:1.15; font-variant-numeric:tabular-nums; }
+  .kpi .ks{ font-size:11px; color:var(--text-faint); }
+  .kpi.alert .kv{ color:var(--today); }
+  .pbar{ display:flex; gap:2px; height:8px; border-radius:4px; overflow:hidden; min-width:60px; }
+  .pbar span{ display:block; min-width:3px; }
+  .pbar.empty, .s-todo{ background:var(--border-soft); }
+  .s-done{ background:var(--st-done); } .s-prog{ background:var(--st-prog); }
+  .stlegend{ display:inline-flex; gap:12px; font-size:11px; color:var(--text-muted); font-weight:400; }
+  .stlegend i{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px; border:1px solid var(--border); }
+  .grid2{ display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:20px; }
+  .pgrid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:10px; }
+  .pcard{ border:1px solid var(--border); border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; cursor:pointer; min-width:0; }
+  .pcard:hover{ border-color:var(--accent); }
+  .pcard.active{ box-shadow:0 0 0 1px var(--accent) inset; border-color:var(--accent); }
+  .pcard.dim{ opacity:.55; }
+  .pcard .ph{ display:flex; align-items:center; gap:7px; font-weight:600; font-size:12.5px; }
+  .pcard .ph .avatar{ width:22px; height:22px; font-size:10px; }
+  .pcard .pn{ display:flex; gap:10px; flex-wrap:wrap; font-size:11.5px; color:var(--text-muted); }
+  .pcard .pn b, .pcard .pl b{ color:var(--text); font-variant-numeric:tabular-nums; }
+  .pcard .pl{ font-size:11px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .late{ color:var(--today); font-weight:600; }
+  .box{ border:1px solid var(--border); border-radius:8px; overflow:auto; }
+  .box .more{ padding:8px 10px; font-size:11px; color:var(--text-faint); }
+  .tbl{ width:100%; border-collapse:collapse; font-size:11.5px; }
+  .tbl th{ text-align:left; font-weight:600; color:var(--text-muted); font-size:11px; padding:6px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  .tbl td{ padding:6px 8px; border-bottom:1px solid var(--border-soft); vertical-align:middle; }
+  .tbl tr:last-child td{ border-bottom:none; }
+  .tbl .num{ text-align:right; font-variant-numeric:tabular-nums; }
+  .tbl tbody tr{ cursor:pointer; }
+  .tbl tbody tr:hover{ background:var(--row-hover); }
+  .tline{ display:flex; align-items:center; gap:6px; padding:6px 10px; border-bottom:1px solid var(--border-soft); cursor:pointer; font-size:11.5px; }
+  .tline:last-child{ border-bottom:none; }
+  .tline:hover{ background:var(--row-hover); }
+  .tid{ color:var(--text-faint); flex:none; }
+  .tline .tt{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tline .td{ flex:none; color:var(--text-muted); font-variant-numeric:tabular-nums; }
+  .wnav{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .wnav h2{ margin:0 0 0 6px; }
+  .wgrid{ display:grid; grid-template-columns:repeat(5, minmax(175px, 1fr)); gap:8px; overflow-x:auto; }
+  .wday{ border:1px solid var(--border); border-radius:8px; display:flex; flex-direction:column; min-height:220px; min-width:0; }
+  .wday.off{ background:var(--off-bg); }
+  .wday.today{ border-color:var(--today); box-shadow:0 0 0 1px var(--today) inset; }
+  .wday .wh{ padding:7px 9px; border-bottom:1px solid var(--border-soft); display:flex; flex-direction:column; gap:2px; }
+  .wday .wh b{ font-size:12px; text-transform:capitalize; }
+  .wday .wb{ padding:6px; display:flex; flex-direction:column; gap:6px; }
+  .wcard{ border:1px solid var(--border); border-radius:6px; padding:6px 7px; background:var(--pill-bg); display:flex; gap:6px; align-items:flex-start; cursor:pointer; font-size:11.5px; }
+  .wcard:hover{ border-color:var(--accent); }
+  .wcard.is-late{ border-left:3px solid var(--today); }
+  .wcard.is-done .wt{ color:var(--text-muted); text-decoration:line-through; }
+  .wcard .wc{ flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+  .wcard .wt{ line-height:1.35; }
+  .wcard .wm{ display:flex; align-items:center; gap:4px 8px; flex-wrap:wrap; font-size:10.5px; color:var(--text-faint); }
+  .stbtn{ border:none; background:none; padding:2px; margin:-1px 0 0 -2px; cursor:pointer; flex:none; line-height:0; border-radius:50%; }
+  .stbtn svg{ width:15px; height:15px; }
+  .stbtn:hover{ background:var(--row-hover); }
+  .cont{ display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:6px; }
+  .crlist{ display:flex; flex-direction:column; gap:10px; }
+  .cr{ border:1px solid var(--border); border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; gap:7px; }
+  .cr .crh{ display:flex; align-items:center; gap:6px 8px; flex-wrap:wrap; }
+  .cr .crh b{ font-size:12.5px; }
+  .cr ul{ margin:0; padding-left:18px; display:flex; flex-direction:column; gap:3px; line-height:1.45; }
+  .tag{ display:inline-block; border:1px solid var(--border); border-radius:999px; padding:1px 8px; font-size:10.5px; color:var(--text-muted); cursor:pointer; background:var(--bg); }
+  .tag:hover{ border-color:var(--accent); color:var(--accent); }
+  .kw{ font-weight:600; }
+
   ::-webkit-scrollbar{ height:10px; width:10px; }
   ::-webkit-scrollbar-thumb{ background: var(--border); border-radius:6px; }
   ::-webkit-scrollbar-track{ background: transparent; }
@@ -241,20 +323,27 @@
       <p class="sub" id="subtitle"></p>
     </div>
     <div class="spacer"></div>
-    <div class="viewtoggle">
+    <div class="viewtoggle gantt-only">
       <button class="ghbtn seg active" id="btn-view-detail">Détail</button>
       <button class="ghbtn seg" id="btn-view-theme" title="Thèmes, sous-thèmes, puis actions">Thèmes</button>
       <button class="ghbtn seg" id="btn-view-macro">Macro</button>
     </div>
-    <button class="ghbtn" id="btn-zoom-out" title="Dézoomer">−</button>
-    <button class="ghbtn" id="btn-zoom-in" title="Zoomer">+</button>
-    <button class="ghbtn" id="btn-today">Aujourd'hui</button>
+    <button class="ghbtn gantt-only" id="btn-zoom-out" title="Dézoomer">−</button>
+    <button class="ghbtn gantt-only" id="btn-zoom-in" title="Zoomer">+</button>
+    <button class="ghbtn gantt-only" id="btn-today">Aujourd'hui</button>
     <button class="ghbtn primary" id="btn-add-task" title="Ajouter une tâche">+ Tâche</button>
     <button class="ghbtn" id="btn-offdays">Jours off</button>
     <button class="ghbtn" id="btn-export" title="Exporter la roadmap en Markdown pour la soumettre à une IA">Exporter MD</button>
     <button class="ghbtn warn" id="btn-reset" title="Annuler les modifications faites dans cette page" hidden>Réinitialiser</button>
     <input class="search" id="search" type="text" placeholder="Rechercher...">
   </div>
+
+  <nav class="tabs" role="tablist" aria-label="Vues du projet">
+    <button class="tab" role="tab" data-tab="gantt">Planning</button>
+    <button class="tab" role="tab" data-tab="dashboard">Tableau de bord</button>
+    <button class="tab" role="tab" data-tab="week">Semaine <span class="tcnt" id="tcnt-week" title="Actions restant à faire cette semaine"></span></button>
+    <button class="tab" role="tab" data-tab="reports">Comptes rendus &amp; livrables <span class="tcnt" id="tcnt-reports" title="Comptes rendus rédigés"></span></button>
+  </nav>
 
   <div class="subbar">
     <div class="people" id="people"></div>
@@ -264,7 +353,7 @@
       <button class="ghbtn" id="btn-expand">Tout déplier</button>
     </div>
     <div class="spacer"></div>
-    <div class="legend" id="legend"></div>
+    <div class="legend gantt-only" id="legend"></div>
   </div>
 
   <div class="offpanel" id="offpanel" hidden>
@@ -279,9 +368,11 @@
     <div id="off-list"></div>
   </div>
 
-  <div class="scroll-area" id="scroll-area">
+  <div class="scroll-area gantt-only" id="scroll-area">
     <div id="gtable"></div>
   </div>
+
+  <div class="panel" id="panel" hidden></div>
 
   <div class="footer" id="footer"></div>
 
@@ -322,6 +413,25 @@
       <span class="merr" id="m-err"></span>
       <button class="ghbtn" id="m-cancel" type="button">Annuler</button>
       <button class="ghbtn primary" id="m-save" type="button">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="r-bg" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="r-title">
+    <h2 id="r-title">Compte rendu</h2>
+    <div class="mbody">
+      <label class="fl" for="r-date">Date *</label><input type="date" id="r-date" style="width:auto">
+      <label class="fl" for="r-name">Titre *</label><input type="text" id="r-name" placeholder="ex. Atelier charte cybersécurité 1/2">
+      <label class="fl">Participants</label><div class="checks" id="r-people"></div>
+      <label class="fl" for="r-tasks">Actions liées</label><input type="text" id="r-tasks" placeholder="Identifiants séparés par des virgules, ex. SEC-02.5, SEC-02.6">
+      <label class="fl" for="r-content">Contenu</label><textarea id="r-content" style="min-height:170px" placeholder="Un point par ligne. Préfixes mis en gras : « Décision : », « Action : », « Point ouvert : », « Prochaine étape : »"></textarea>
+    </div>
+    <div class="mfoot">
+      <button class="ghbtn warn" id="r-delete" type="button">Supprimer</button>
+      <span class="merr" id="r-err"></span>
+      <button class="ghbtn" id="r-cancel" type="button">Annuler</button>
+      <button class="ghbtn primary" id="r-save" type="button">Enregistrer</button>
     </div>
   </div>
 </div>
@@ -378,9 +488,15 @@ try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e)
 let taskList = (saved && saved.tasks) || clone(baseTasks);              // tâches (modifiées, ajoutées, supprimées)
 let people = (saved && saved.people) || [...(DATA.participants || [])]; // participants déclarés
 let cal = (saved && saved.cal) || defaultCal();                         // week-ends, jours off équipe et par personne
+// Comptes rendus : { id, date, title, participants, tasks (actions liées), content (une ligne par point) }
+function normReport(r){
+  return { id: String(r.id), date: r.date || '', title: r.title || '', participants: [...(r.participants || [])], tasks: [...(r.tasks || [])], content: [...(r.content || [])] };
+}
+const baseReports = (DATA.reports || []).map(normReport);
+let reports = (saved && saved.reports) || clone(baseReports);
 
-function snapshot(){ return JSON.stringify({ tasks: taskList, people, cal }); }
-const BASE_SNAPSHOT = JSON.stringify({ tasks: baseTasks, people: [...(DATA.participants || [])], cal: defaultCal() });
+function snapshot(){ return JSON.stringify({ tasks: taskList, people, cal, reports }); }
+const BASE_SNAPSHOT = JSON.stringify({ tasks: baseTasks, people: [...(DATA.participants || [])], cal: defaultCal(), reports: baseReports });
 function isDirty(){ return snapshot() !== BASE_SNAPSHOT; }
 function persist(){
   try {
@@ -437,6 +553,7 @@ function derive(){
   people.forEach(addP);
   tasks.forEach(t => t.assignees.forEach(addP));
   Object.keys(cal.personOffDays).forEach(addP);
+  reports.forEach(r => r.participants.forEach(addP));
   personColor = {};
   participants.forEach((p, i) => { personColor[p] = PEOPLE_COLORS[i % PEOPLE_COLORS.length]; });
 
@@ -485,8 +602,8 @@ let highlighted = null;
 let viewMode = 'detail';
 let selectedPeople = new Set();   // vide = tout le monde
 
-function taskMatches(t){
-  if (selectedPeople.size && !t.assignees.some(p => selectedPeople.has(p))) return false;
+function taskMatches(t, anyone){   // anyone = ignorer le filtre participants (cartes du tableau de bord)
+  if (!anyone && selectedPeople.size && !t.assignees.some(p => selectedPeople.has(p))) return false;
   const q = document.getElementById('search').value.trim().toLowerCase();
   if (!q) return true;
   // Nom exact d'un thème (clic depuis la vue Macro) ou d'une étape : uniquement ses tâches
@@ -556,6 +673,7 @@ function removePerson(p){
   if (!confirm(`Retirer ${p} du projet ?` + (n ? `\nIl/elle sera retiré(e) de ${n} tâche(s).` : '') + (abs ? `\nSes ${abs} jour(s) d'absence seront supprimés.` : ''))) return;
   people = people.filter(x => x !== p);
   taskList.forEach(t => { t.assignees = t.assignees.filter(x => x !== p); });
+  reports.forEach(r => { r.participants = r.participants.filter(x => x !== p); });
   delete cal.personOffDays[p];
   selectedPeople.delete(p);
   commit();
@@ -574,8 +692,18 @@ function renderLegend(){
 }
 
 function render(){
-  document.documentElement.style.setProperty('--colw', colWidth + 'px');
+  document.body.dataset.tab = tab;
+  document.querySelectorAll('.tab').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
+  updateTabCounts();
   renderPeople();
+  if (tab !== 'gantt'){
+    document.getElementById('themetools').hidden = true;
+    panel.hidden = false;
+    ({ dashboard: renderDashboard, week: renderWeek, reports: renderReports })[tab]();
+    return;
+  }
+  panel.hidden = true;
+  document.documentElement.style.setProperty('--colw', colWidth + 'px');
   renderLegend();
   document.documentElement.style.setProperty('--lblw', viewMode === 'theme' ? '460px' : '330px');
   document.getElementById('themetools').hidden = viewMode !== 'theme';
@@ -989,7 +1117,7 @@ function exportMarkdown(){
   const L = [];
   L.push('/roadmap-gantt', '');
   L.push(`Mets à jour la roadmap${name ? ` du projet « ${name} »` : ''} avec le skill /roadmap-gantt à partir de l'export ci-dessous.`);
-  L.push(`Reprends exactement les participants, jours off, grandes étapes et tâches (identifiants, dates, participants, dépendances, statuts), puis applique uniquement les modifications demandées. Régénère le fichier HTML sous le même nom.`);
+  L.push(`Reprends exactement les participants, jours off, grandes étapes, tâches (identifiants, dates, participants, dépendances, statuts) et comptes rendus, puis applique uniquement les modifications demandées. Régénère le fichier HTML sous le même nom.`);
   L.push('', '**Modifications demandées :**', '', '- (à compléter)', '', '---', '');
   L.push('## Projet', '');
   L.push(`- Nom : ${name || '(sans nom)'}`);
@@ -1029,6 +1157,15 @@ function exportMarkdown(){
     L.push('- ' + parts.join(' | '));
     (t.notes || []).forEach(n => L.push(`  - ${clean(n)}`));
   });
+  L.push('', '## Comptes rendus', '');
+  if (!reports.length) L.push('- (aucun)');
+  else {
+    L.push('Format : `- [ID] Titre | Date : AAAA-MM-JJ | Participants : … | Actions liées : …` (sous-puces = contenu)', '');
+    [...reports].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id)).forEach(r => {
+      L.push(`- [${r.id}] ${clean(r.title)} | Date : ${r.date || '—'} | Participants : ${r.participants.length ? r.participants.join(', ') : '—'} | Actions liées : ${r.tasks.length ? r.tasks.join(', ') : '—'}`);
+      r.content.forEach(c => L.push(`  - ${clean(c)}`));
+    });
+  }
   L.push('');
   const slug = (name || 'roadmap').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const blob = new Blob([L.join('\n')], { type: 'text/markdown;charset=utf-8' });
@@ -1154,7 +1291,10 @@ function saveEditor(){
   if (editingId){
     const i = taskList.findIndex(x => x.id === editingId);
     taskList[i] = task;
-    if (id !== editingId) taskList.forEach(x => { x.deps = x.deps.map(d => d === editingId ? id : d); });   // renommage : mettre à jour les dépendances
+    if (id !== editingId){   // renommage : mettre à jour les dépendances et les comptes rendus
+      taskList.forEach(x => { x.deps = x.deps.map(d => d === editingId ? id : d); });
+      reports.forEach(r => { r.tasks = r.tasks.map(d => d === editingId ? id : d); });
+    }
   } else {
     // Nouvelle tâche : insérée après la dernière tâche de la même étape, sinon à la fin
     let at = -1;
@@ -1172,6 +1312,7 @@ function deleteTask(){
   if (!confirm(`Supprimer la tâche ${id} ?` + (used.length ? `\nElle sera retirée des dépendances de : ${used.join(', ')}.` : ''))) return;
   taskList = taskList.filter(x => x.id !== id);
   taskList.forEach(x => { x.deps = x.deps.filter(d => d !== id); });
+  reports.forEach(r => { r.tasks = r.tasks.filter(d => d !== id); });
   if (highlighted && highlighted.self === id) highlighted = null;
   closeEditor();
   commit();
@@ -1202,6 +1343,311 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeEditor();
   if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) saveEditor();
 });
+
+// ───────────── Onglets : Planning, Tableau de bord, Semaine, Comptes rendus & livrables ─────────────
+const TABS = ['gantt', 'dashboard', 'week', 'reports'];
+let tab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'gantt';
+const panel = document.getElementById('panel');
+const STATUS_ORDER = ['todo', 'in_progress', 'done'];
+const stOf = t => t.status || 'todo';
+const isLate = t => stOf(t) !== 'done' && !!t.endD && t.endD < todayD();
+const fmtDM = d => `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
+const dayLabel = d => `${DAYS_FR[d.getDay()]} ${fmtDM(d)}`;
+const icn = t => iconSvg(t).replace('<svg ', '<svg class="icon" ');
+function mondayOf(d){ const m = new Date(d); m.setHours(0,0,0,0); m.setDate(m.getDate() - (m.getDay() + 6) % 7); return m; }
+function defaultWeek(){ const td = todayD(), w = td.getDay(); return mondayOf(w === 0 || w === 6 ? addDays(td, 2) : td); }   // le week-end : semaine suivante
+const weekDays = mon => [0, 1, 2, 3, 4].map(i => addDays(mon, i));
+const activeOn = (t, d) => t.segs.some(s => s.s <= d && d <= s.e);
+function isoWeek(d){ const t = new Date(d); t.setDate(t.getDate() + 3 - (t.getDay() + 6) % 7); const w1 = new Date(t.getFullYear(), 0, 4); return 1 + Math.round(((t - w1) / 86400000 - 3 + (w1.getDay() + 6) % 7) / 7); }
+let weekStart = defaultWeek();
+let delivFilter = 'all';
+
+function countSt(list){ const c = { todo: 0, in_progress: 0, done: 0 }; list.forEach(t => c[stOf(t)]++); return c; }
+const pctDone = list => list.length ? Math.round(countSt(list).done * 100 / list.length) : 0;
+// Barre empilée Fait / En cours / À faire (à faire = fond neutre)
+function progressBar(list, label){
+  const c = countSt(list), n = list.length;
+  if (!n) return `<div class="pbar empty" data-tip="Aucune action"></div>`;
+  const tip = `${label ? label + ' : ' : ''}${c.done} fait(s) · ${c.in_progress} en cours · ${c.todo} à faire (${pctDone(list)} % fait)`;
+  return `<div class="pbar" role="img" aria-label="${escapeHtml(tip)}" data-tip="${escapeHtml(tip)}">` +
+    (c.done ? `<span class="s-done" style="flex:${c.done}"></span>` : '') +
+    (c.in_progress ? `<span class="s-prog" style="flex:${c.in_progress}"></span>` : '') +
+    (c.todo ? `<span class="s-todo" style="flex:${c.todo}"></span>` : '') + `</div>`;
+}
+const ST_LEGEND = `<span class="stlegend"><span><i class="s-done"></i>Fait</span><span><i class="s-prog"></i>En cours</span><span><i class="s-todo"></i>À faire</span></span>`;
+function kpi(label, value, sub, cls){ return `<div class="kpi${cls ? ' ' + cls : ''}"><span class="kl">${label}</span><span class="kv">${value}</span>${sub ? `<span class="ks">${sub}</span>` : ''}</div>`; }
+function taskLine(t, right){
+  return `<div class="tline" data-task="${escapeHtml(t.id)}">${icn(t)}<span class="tid">${escapeHtml(t.id)}</span><span class="tt">${escapeHtml(t.title)}</span>` +
+    `${t.assignees.length ? `<span class="avatars">${t.assignees.map(avatarHtml).join('')}</span>` : ''}<span class="td">${right || ''}</span></div>`;
+}
+function lineBox(list, empty, right, max = 10){
+  if (!list.length) return `<div class="box"><div class="more">${empty}</div></div>`;
+  return `<div class="box">${list.slice(0, max).map(t => taskLine(t, right(t))).join('')}${list.length > max ? `<div class="more">+ ${list.length - max} autre(s)</div>` : ''}</div>`;
+}
+function filterNote(){
+  const q = document.getElementById('search').value.trim(), f = [...selectedPeople];
+  return (f.length || q) ? ` · filtre : ${[...f, q ? `« ${q} »` : ''].filter(Boolean).join(', ')}` : '';
+}
+function updateTabCounts(){
+  const days = weekDays(defaultWeek());
+  const w = tasks.filter(t => stOf(t) !== 'done' && days.some(d => activeOn(t, d))).length;
+  document.getElementById('tcnt-week').textContent = w || '';
+  document.getElementById('tcnt-reports').textContent = reports.length || '';
+}
+
+// ── Tableau de bord : indicateurs, participants, avancement par thème, retards et échéances
+function renderDashboard(){
+  const td = todayD(), list = tasks.filter(t => taskMatches(t)), c = countSt(list), n = list.length;
+  const late = list.filter(isLate).sort((a, b) => a.endD - b.endD);
+  const days = weekDays(defaultWeek()), wk = list.filter(t => days.some(d => activeOn(t, d)));
+  const soon = list.filter(t => stOf(t) !== 'done' && t.endD && t.endD >= td && t.endD <= addDays(td, 14)).sort((a, b) => a.endD - b.endD);
+  const unplanned = list.filter(t => !t.segs.length).length, nobody = list.filter(t => !t.assignees.length).length;
+  const dl = deliverables().filter(d => list.includes(d.task)), dlDone = dl.filter(d => stOf(d.task) === 'done').length;
+  const lastCr = [...reports].sort((a, b) => b.date.localeCompare(a.date))[0];
+  let h = `<section><h2>Indicateurs ${ST_LEGEND}</h2><div class="kpis">
+    ${kpi('Avancement', `${pctDone(list)} %`, `${c.done} / ${n} actions faites${progressBar(list, 'Toutes les actions')}`)}
+    ${kpi('En cours', c.in_progress, 'actions démarrées')}
+    ${kpi('À faire', c.todo, unplanned ? `dont ${unplanned} non planifiée(s)` : 'toutes planifiées')}
+    ${kpi('En retard', late.length ? '⚠ ' + late.length : 0, 'échéance passée, action non faite', late.length ? 'alert' : '')}
+    ${kpi('Cette semaine', wk.length, `actions du ${fmtDM(days[0])} au ${fmtDM(days[4])}`)}
+    ${kpi('Livrables', `${dlDone} / ${dl.length}`, 'livrés / attendus')}
+    ${kpi('Comptes rendus', reports.length, lastCr ? `dernier : ${fmtIso(lastCr.date)}` : 'aucun pour l\'instant')}
+    ${kpi('Participants', participants.length, nobody ? `${nobody} action(s) sans responsable` : 'chaque action a un responsable')}
+  </div></section>`;
+
+  const pool = tasks.filter(t => taskMatches(t, true));
+  h += `<section><h2>Participants <span class="hint">cliquer sur une carte pour filtrer toutes les vues</span></h2><div class="pgrid">` + participants.map(p => {
+    const mine = pool.filter(t => t.assignees.includes(p)), pc = countSt(mine), pl = mine.filter(isLate).length;
+    const pw = mine.filter(t => days.some(d => activeOn(t, d))).length;
+    const next = mine.filter(t => stOf(t) !== 'done' && t.endD && t.endD >= td).sort((a, b) => a.endD - b.endD)[0];
+    const offs = (cal.personOffDays[p] || []).filter(iso => iso >= isoDate(td)).sort();
+    const off30 = offs.filter(iso => iso <= isoDate(addDays(td, 30))).length;
+    const sel = selectedPeople.has(p);
+    return `<div class="pcard${sel ? ' active' : (selectedPeople.size ? ' dim' : '')}" data-person-card="${escapeHtml(p)}" role="button" tabindex="0" aria-pressed="${sel}">
+      <div class="ph">${avatarHtml(p)}<span>${escapeHtml(p)}</span></div>
+      <div class="pn"><span><b>${mine.length}</b> action(s)</span><span><b>${pc.done}</b> faite(s)</span><span><b>${pc.in_progress}</b> en cours</span>${pl ? `<span class="late">⚠ ${pl} en retard</span>` : ''}</div>
+      ${progressBar(mine, p)}
+      <div class="pl">Cette semaine : <b>${pw}</b> action(s)</div>
+      <div class="pl"${next ? ` title="${escapeHtml(`[${next.id}] ${next.title}`)}"` : ''}>Prochaine échéance : ${next ? `<b>${dayLabel(next.endD)}</b> · ${escapeHtml(next.id)} ${escapeHtml(next.title)}` : '—'}</div>
+      <div class="pl">Absences : ${offs.length ? `prochaine le <b>${dayLabel(parseDate(offs[0]))}</b> · ${off30} j sur 30 j` : 'aucune prévue'}</div>
+    </div>`;
+  }).join('') + `</div></section>`;
+
+  const themes = themeList().map(name => ({ name, list: list.filter(t => themeOf(t) === name) })).filter(x => x.list.length);
+  h += `<section><h2>Avancement par thème <span class="hint">cliquer sur une ligne pour l'ouvrir dans le planning</span></h2><div class="box"><table class="tbl">
+    <thead><tr><th>Thème</th><th style="width:28%">Avancement</th><th class="num">Actions</th><th class="num">Faites</th><th class="num">En cours</th><th class="num">En retard</th><th>Fin prévue</th></tr></thead><tbody>` +
+    themes.map(x => {
+      const tc = countSt(x.list), tl = x.list.filter(isLate).length, st = stats(x.list);
+      return `<tr data-theme-go="${escapeHtml(x.name)}"><td><span class="macro-swatch" style="background:${themeColor(x.name)};display:inline-block;vertical-align:-1px;margin-right:6px"></span>${escapeHtml(x.name)}</td>
+        <td>${progressBar(x.list, x.name)}</td><td class="num">${x.list.length}</td><td class="num">${tc.done}</td><td class="num">${tc.in_progress}</td>
+        <td class="num">${tl ? `<span class="late">⚠ ${tl}</span>` : '0'}</td><td>${st.endD ? fmtShort(st.endD) : '—'}</td></tr>`;
+    }).join('') + `</tbody></table></div></section>`;
+
+  h += `<div class="grid2">
+    <section><h2>En retard <span class="hint">échéance passée, action non faite</span></h2>${lineBox(late, 'Aucune action en retard.', t => `<span class="late">${dayLabel(t.endD)}</span>`)}</section>
+    <section><h2>Échéances des 14 prochains jours</h2>${lineBox(soon, 'Aucune échéance dans les 14 prochains jours.', t => dayLabel(t.endD))}</section>
+  </div>`;
+  panel.innerHTML = n ? h : EMPTY;
+  document.getElementById('footer').textContent = `Tableau de bord · ${n} / ${tasks.length} actions prises en compte${filterNote()}`;
+}
+
+// ── Semaine : avancement du lundi au vendredi
+function renderWeek(){
+  const days = weekDays(weekStart), td = todayD(), list = tasks.filter(t => taskMatches(t));
+  const wk = list.filter(t => days.some(d => activeOn(t, d)));
+  const work = days.filter(d => !teamOffReason(d));
+  const cont = wk.filter(t => work.length > 1 && work.every(d => activeOn(t, d)));   // actions qui couvrent toute la semaine
+  const due = wk.filter(t => t.endD >= days[0] && t.endD <= days[4]);
+  const c = countSt(wk), late = wk.filter(isLate).length;
+  const card = (t, d) => {
+    const nextSt = STATUS_ORDER[(STATUS_ORDER.indexOf(stOf(t)) + 1) % 3];
+    const absent = d ? t.assignees.filter(p => (cal.personOffDays[p] || []).includes(isoDate(d))) : [];
+    const meta = [];
+    meta.push(t.assignees.length ? `<span class="avatars">${t.assignees.map(avatarHtml).join('')}</span>` : '<span>Sans responsable</span>');
+    // Action sur plusieurs jours : rappeler la fin, ou signaler que c'est son dernier jour
+    if (t.endD && +t.startD !== +t.endD) meta.push(d && +t.endD === +d ? '<span><b>Dernier jour</b></span>' : `<span>jusqu'au ${dayLabel(t.endD)}</span>`);
+    if (isLate(t)) meta.push('<span class="late">⚠ En retard</span>');
+    if (absent.length) meta.push(`<span class="late">⚠ ${absent.map(escapeHtml).join(', ')} absent(s)</span>`);
+    return `<div class="wcard${isLate(t) ? ' is-late' : ''}${stOf(t) === 'done' ? ' is-done' : ''}" data-task="${escapeHtml(t.id)}">
+      <button class="stbtn" data-cycle="${escapeHtml(t.id)}" aria-label="Statut ${STATUS_LABEL[stOf(t)]} : passer à ${STATUS_LABEL[nextSt]}" data-tip="${STATUS_LABEL[stOf(t)]} · cliquer pour passer à « ${STATUS_LABEL[nextSt]} »">${iconSvg(t)}</button>
+      <div class="wc"><span class="wt"><span class="tid">${escapeHtml(t.id)}</span> ${escapeHtml(t.title)}</span><span class="wm">${meta.join('')}</span></div></div>`;
+  };
+  const isCur = +weekStart === +defaultWeek();
+  let h = `<section><div class="wnav">
+      <button class="ghbtn" data-week="-1" aria-label="Semaine précédente">◀</button>
+      <button class="ghbtn${isCur ? ' on' : ''}" data-week="0">Cette semaine</button>
+      <button class="ghbtn" data-week="1" aria-label="Semaine suivante">▶</button>
+      <h2>Semaine ${isoWeek(weekStart)} · du ${dayLabel(days[0])} au ${dayLabel(days[4])}/${days[4].getFullYear()}</h2>
+    </div></section>
+    <section><div class="kpis">
+      ${kpi('Avancement de la semaine', `${pctDone(wk)} %`, `${c.done} / ${wk.length} faites${progressBar(wk, 'Semaine')}`)}
+      ${kpi('Actions de la semaine', wk.length, cont.length ? `dont ${cont.length} en continu` : 'aucune en continu')}
+      ${kpi('En cours', c.in_progress, 'actions démarrées')}
+      ${kpi('À faire', c.todo, 'pas encore démarrées')}
+      ${kpi('En retard', late ? '⚠ ' + late : 0, 'échéance passée, non faite', late ? 'alert' : '')}
+      ${kpi('Échéances de la semaine', due.length, `${due.filter(t => stOf(t) === 'done').length} déjà faite(s)`)}
+    </div><div style="margin-top:8px">${ST_LEGEND}</div></section>`;
+  if (cont.length) h += `<section><h2>En continu toute la semaine <span class="hint">${cont.length} action(s)</span></h2><div class="cont">${cont.map(t => card(t, null)).join('')}</div></section>`;
+  h += `<section><h2>Du lundi au vendredi <span class="hint">cliquer sur le rond pour avancer le statut (à faire → en cours → fait), sur la carte pour modifier l'action</span></h2><div class="wgrid">` + days.map(d => {
+    const reason = teamOffReason(d), absent = peopleOffOn(isoDate(d)).filter(p => !selectedPeople.size || selectedPeople.has(p));
+    const items = wk.filter(t => !cont.includes(t) && activeOn(t, d)), dc = countSt(items), today = +d === +td;
+    return `<div class="wday${reason ? ' off' : ''}${today ? ' today' : ''}">
+      <div class="wh"><b>${dayLabel(d)}${today ? ' · aujourd\'hui' : ''}</b>
+        <span class="hint">${reason ? escapeHtml(reason) + ' · ' : ''}${items.length} action(s)${items.length ? ` · ${dc.done} faite(s)` : ''}</span>
+        ${absent.length ? `<span class="hint">Absent(s) : ${absent.map(escapeHtml).join(', ')}</span>` : ''}</div>
+      <div class="wb">${items.length ? items.map(t => card(t, d)).join('') : '<span class="hint" style="padding:4px">Rien de prévu</span>'}</div></div>`;
+  }).join('') + `</div></section>`;
+  panel.innerHTML = h;
+  document.getElementById('footer').textContent = `Semaine ${isoWeek(weekStart)} · ${wk.length} action(s) · ${pctDone(wk)} % faites${filterNote()}`;
+}
+
+// Passe une action à l'état suivant : à faire → en cours → fait → à faire
+function cycleStatus(id){
+  const i = taskList.findIndex(x => x.id === id);
+  if (i < 0) return;
+  const cur = taskList[i].status || 'todo';
+  taskList[i] = normTask({ ...taskList[i], status: STATUS_ORDER[(STATUS_ORDER.indexOf(cur) + 1) % 3] });
+  hideTooltip();
+  commit();
+}
+
+// ── Comptes rendus & livrables
+// Livrables = lignes « Résultat attendu : … » ou « Livrable : … » du détail des actions
+function deliverables(){
+  const out = [];
+  tasks.forEach(t => (t.notes || []).forEach(n => { const m = /^\s*(résultat attendu|livrable)\s*:\s*(.+)$/i.exec(n); if (m) out.push({ task: t, text: m[2] }); }));
+  return out;
+}
+function renderReports(){
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const crs = reports.filter(r => (!selectedPeople.size || r.participants.some(p => selectedPeople.has(p))) &&
+      (!q || `${r.id} ${r.title} ${r.content.join(' ')} ${r.tasks.join(' ')} ${r.participants.join(' ')}`.toLowerCase().includes(q)))
+    .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  // Comptes rendus prévus au planning et pas encore rédigés
+  const planned = tasks.filter(t => taskMatches(t) && /compte rendu/i.test(t.title) && stOf(t) !== 'done' && !reports.some(r => r.tasks.includes(t.id)));
+  const fmtLine = s => { const m = /^(Décision|Action|Point ouvert|Prochaine étape)\s*:\s*(.*)$/i.exec(s); return m ? `<span class="kw">${escapeHtml(m[1])} :</span> ${escapeHtml(m[2])}` : escapeHtml(s); };
+  let h = `<section><h2>Comptes rendus <span class="tcnt">${crs.length}</span><button class="ghbtn primary" id="cr-add">+ Compte rendu</button></h2>`;
+  if (planned.length) h += `<div class="hint" style="margin-bottom:8px">Prévus au planning, à rédiger : ${planned.map(t => `<span class="tag" data-cr-from="${escapeHtml(t.id)}" data-tip="Rédiger : [${escapeHtml(t.id)}] ${escapeHtml(t.title)}">${escapeHtml(t.id)} · ${t.endD ? dayLabel(t.endD) : 'non planifié'}</span>`).join(' ')}</div>`;
+  h += crs.length ? `<div class="crlist">${crs.map(r => `<article class="cr">
+      <div class="crh"><b>${escapeHtml(r.title)}</b><span class="hint">${escapeHtml(r.id)} · ${r.date ? `${DAYS_FR[parseDate(r.date).getDay()]} ${fmtIso(r.date)}` : 'sans date'}</span>
+        ${r.participants.length ? `<span class="avatars">${r.participants.map(avatarHtml).join('')}</span><span class="hint">${r.participants.map(escapeHtml).join(', ')}</span>` : ''}
+        <span class="spacer"></span><button class="ghbtn" data-cr-edit="${escapeHtml(r.id)}">Modifier</button></div>
+      ${r.tasks.length ? `<div class="crh">${r.tasks.map(id => taskById[id] ? `<span class="tag" data-task="${escapeHtml(id)}">${escapeHtml(id)} · ${escapeHtml(taskById[id].title)}</span>` : `<span class="tag">${escapeHtml(id)} (supprimée)</span>`).join('')}</div>` : ''}
+      ${r.content.length ? `<ul>${r.content.map(s => `<li>${fmtLine(s)}</li>`).join('')}</ul>` : '<span class="hint">Pas encore de contenu.</span>'}
+    </article>`).join('')}</div>`
+    : `<div class="box"><div class="more">${reports.length ? 'Aucun compte rendu ne correspond au filtre.' : 'Aucun compte rendu pour l\'instant. Après un atelier ou un point d\'étape, cliquer sur « + Compte rendu ». Les comptes rendus sont inclus dans l\'export Markdown.'}</div></div>`;
+  h += `</section>`;
+
+  const all = deliverables().filter(d => taskMatches(d.task));
+  const cat = d => stOf(d.task) === 'done' ? 'done' : (isLate(d.task) ? 'late' : 'open');
+  const cnt = { all: all.length, open: 0, late: 0, done: 0 };
+  all.forEach(d => cnt[cat(d)]++);
+  const FL = { all: 'Tous', open: 'À venir', late: 'En retard', done: 'Livrés' };
+  const key = d => d.task.endD ? +d.task.endD : 9e15;
+  const shown = all.filter(d => delivFilter === 'all' || cat(d) === delivFilter).sort((a, b) => key(a) - key(b));
+  h += `<section><h2>Livrables <span class="hint">lus dans le détail des actions : lignes « Résultat attendu : … » ou « Livrable : … »</span></h2>
+    <div class="viewtoggle" style="display:inline-flex;margin-bottom:8px">${Object.keys(FL).map(k => `<button class="ghbtn seg${delivFilter === k ? ' active' : ''}" data-deliv="${k}">${FL[k]} (${cnt[k]})</button>`).join('')}</div>
+    ${shown.length ? `<div class="box"><table class="tbl"><thead><tr><th>Statut</th><th>Livrable attendu</th><th>Action</th><th>Responsable</th><th>Échéance</th></tr></thead><tbody>${shown.map(d => {
+      const t = d.task;
+      return `<tr data-task="${escapeHtml(t.id)}"><td style="white-space:nowrap"><span style="display:inline-flex;gap:5px;align-items:center">${icn(t)}${cat(d) === 'late' ? '<span class="late">⚠ En retard</span>' : STATUS_LABEL[stOf(t)]}</span></td>
+        <td>${escapeHtml(d.text)}</td><td><span class="tid">${escapeHtml(t.id)}</span> ${escapeHtml(t.title)}</td>
+        <td>${t.assignees.length ? t.assignees.map(escapeHtml).join(', ') : '—'}</td><td style="white-space:nowrap">${t.endD ? dayLabel(t.endD) : 'non planifié'}</td></tr>`;
+    }).join('')}</tbody></table></div>`
+    : `<div class="box"><div class="more">${all.length ? 'Aucun livrable dans cette catégorie.' : 'Aucun livrable : ajouter une ligne « Livrable : … » dans le détail d\'une action (✎).'}</div></div>`}</section>`;
+  panel.innerHTML = h;
+  document.getElementById('footer').textContent = `${crs.length} compte(s) rendu(s) · ${all.length} livrable(s), dont ${cnt.done} livré(s) et ${cnt.late} en retard${filterNote()}`;
+}
+
+// Fenêtre « Compte rendu »
+let editingCr = null, crPeople = [];
+function nextCrId(){ const n = Math.max(0, ...reports.map(r => { const m = /^CR-(\d+)$/.exec(r.id); return m ? +m[1] : 0; })) + 1; return 'CR-' + String(n).padStart(2, '0'); }
+function renderCrPeople(){
+  const all = [...participants]; crPeople.forEach(p => { if (!all.includes(p)) all.push(p); });
+  $('r-people').innerHTML = all.length ? all.map(p => `<label><input type="checkbox" value="${escapeHtml(p)}"${crPeople.includes(p) ? ' checked' : ''}>${avatarHtml(p)} ${escapeHtml(p)}</label>`).join('') : '<span class="hint">aucun participant</span>';
+  $('r-people').querySelectorAll('input').forEach(cb => cb.onchange = () => { crPeople = cb.checked ? [...crPeople, cb.value] : crPeople.filter(x => x !== cb.value); });
+}
+function openReport(id, fromTask){
+  hideTooltip();
+  const r = id ? reports.find(x => x.id === id) : null, src = fromTask ? taskById[fromTask] : null;
+  editingCr = r ? r.id : null;
+  $('r-title').textContent = r ? `Modifier le compte rendu ${r.id}` : 'Nouveau compte rendu';
+  $('r-delete').hidden = !r;
+  $('r-err').textContent = '';
+  $('r-date').value = r ? r.date : (src && src.endD ? isoDate(src.endD) : isoDate(todayD()));
+  $('r-name').value = r ? r.title : (src ? `Compte rendu — ${src.epic}` : '');
+  crPeople = r ? [...r.participants] : (src ? [...src.assignees] : [...selectedPeople]);
+  renderCrPeople();
+  $('r-tasks').value = r ? r.tasks.join(', ') : (src ? [...src.deps, src.id].join(', ') : '');
+  $('r-content').value = r ? r.content.join('\n') : '';
+  $('r-bg').hidden = false;
+  $('r-name').focus();
+}
+function closeReport(){ $('r-bg').hidden = true; editingCr = null; }
+function saveReport(){
+  const err = m => { $('r-err').textContent = m; };
+  const date = $('r-date').value, title = $('r-name').value.trim();
+  if (!date) return err('La date est obligatoire.');
+  if (!title) return err('Le titre est obligatoire.');
+  const ids = [...new Set($('r-tasks').value.split(/[,;\s]+/).map(s => s.trim()).filter(Boolean))];
+  const unknown = ids.filter(id => !taskById[id]);
+  if (unknown.length) return err(`Action(s) inconnue(s) : ${unknown.join(', ')}`);
+  const r = normReport({ id: editingCr || nextCrId(), date, title, participants: crPeople, tasks: ids,
+    content: $('r-content').value.split('\n').map(s => s.trim().replace(/^[-•*]\s*/, '')).filter(Boolean) });
+  if (editingCr) reports[reports.findIndex(x => x.id === editingCr)] = r; else reports.push(r);
+  closeReport();
+  commit();
+}
+function deleteReport(){
+  if (!confirm(`Supprimer le compte rendu ${editingCr} ?`)) return;
+  reports = reports.filter(x => x.id !== editingCr);
+  closeReport();
+  commit();
+}
+$('r-save').addEventListener('click', saveReport);
+$('r-cancel').addEventListener('click', closeReport);
+$('r-delete').addEventListener('click', deleteReport);
+$('r-bg').addEventListener('mousedown', e => { if (e.target === $('r-bg')) closeReport(); });
+document.addEventListener('keydown', e => {
+  if ($('r-bg').hidden) return;
+  if (e.key === 'Escape') closeReport();
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) saveReport();
+});
+
+function togglePerson(p){ if (selectedPeople.has(p)) selectedPeople.delete(p); else selectedPeople.add(p); render(); }
+function setTab(t){
+  const was = tab;
+  tab = t;
+  hideTooltip();
+  try { history.replaceState(null, '', '#' + t); } catch (e) {}
+  render();
+  if (t === 'gantt' && was !== 'gantt') requestAnimationFrame(() => { if (!document.getElementById('scroll-area').scrollLeft) scrollToToday(150); });
+}
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+// Un seul jeu d'écouteurs pour tout le panneau (le contenu est redessiné à chaque modification)
+panel.addEventListener('click', e => {
+  const g = sel => e.target.closest(sel);
+  let el;
+  if ((el = g('[data-cycle]'))) { cycleStatus(el.dataset.cycle); return; }
+  if ((el = g('[data-week]'))) { const k = +el.dataset.week; weekStart = k ? addDays(weekStart, 7 * k) : defaultWeek(); render(); return; }
+  if ((el = g('[data-deliv]'))) { delivFilter = el.dataset.deliv; render(); return; }
+  if ((el = g('[data-cr-edit]'))) { openReport(el.dataset.crEdit); return; }
+  if ((el = g('[data-cr-from]'))) { openReport(null, el.dataset.crFrom); return; }
+  if (g('#cr-add')) { openReport(null); return; }
+  if ((el = g('[data-person-card]'))) { togglePerson(el.dataset.personCard); return; }
+  if ((el = g('[data-theme-go]'))) { setView('theme'); document.getElementById('search').value = macroSearch = el.dataset.themeGo; setTab('gantt'); return; }
+  if ((el = g('[data-task]'))) openEditor(el.dataset.task);
+});
+panel.addEventListener('keydown', e => {
+  const el = e.target.closest('[data-person-card]');
+  if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); togglePerson(el.dataset.personCard); }
+});
+panel.addEventListener('mousemove', e => {
+  const tp = e.target.closest('[data-tip]'), tk = e.target.closest('[data-task]');
+  if (tp) { tooltip.innerHTML = `<div class="t-row">${escapeHtml(tp.dataset.tip)}</div>`; positionTooltip(e); }
+  else if (tk && taskById[tk.dataset.task]) { tooltip.innerHTML = taskTooltip(taskById[tk.dataset.task]); positionTooltip(e); }
+  else hideTooltip();
+});
+panel.addEventListener('mouseleave', hideTooltip);
 
 // ───────────── Barre d'outils ─────────────
 function setView(mode){
@@ -1236,8 +1682,8 @@ document.getElementById('btn-collapse').addEventListener('click', () => { groupK
 document.getElementById('btn-expand').addEventListener('click', () => { collapsed.clear(); render(); });
 document.getElementById('btn-export').addEventListener('click', exportMarkdown);
 document.getElementById('btn-reset').addEventListener('click', () => {
-  if (!confirm('Annuler toutes les modifications faites dans cette page (tâches, dates, participants, jours off) et revenir aux données d\'origine ?')) return;
-  taskList = clone(baseTasks); people = [...(DATA.participants || [])]; cal = defaultCal();
+  if (!confirm('Annuler toutes les modifications faites dans cette page (tâches, dates, participants, jours off, comptes rendus) et revenir aux données d\'origine ?')) return;
+  taskList = clone(baseTasks); people = [...(DATA.participants || [])]; cal = defaultCal(); reports = clone(baseReports);
   commit();
 });
 document.getElementById('btn-add-task').addEventListener('click', () => openEditor(null));
